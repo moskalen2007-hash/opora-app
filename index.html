@@ -94,6 +94,15 @@ button>*{pointer-events:none}
 .mo.on i{background:var(--l2);border-color:var(--lv);transform:scale(1.08)}
 .ses{display:flex;align-items:center;gap:12px}.ses div{flex:1}.ses .chip{color:var(--ink);font-weight:600}
 .price{text-align:center}.price>b{display:block;font-size:28px}.price .chips{justify-content:center}.price span.chip{cursor:default}
+
+.luchik{display:block;object-fit:contain;background:none;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 22px rgba(160,135,245,.34)) drop-shadow(0 0 18px rgba(190,170,255,.42));animation:luchik-breathe 5.5s ease-in-out infinite;transition:opacity .22s ease,filter .35s ease}
+.orb.luchik{width:210px;height:210px;margin:34px auto 26px}
+@keyframes luchik-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}
+.chat-head{display:flex;align-items:center;gap:11px;margin:4px 0 14px}
+.chat-head h1{margin:0}
+.luchik-mini{width:46px;height:46px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 9px rgba(160,135,245,.4));animation:luchik-breathe 5.5s ease-in-out infinite;transition:opacity .22s ease}
+.luchik.switching{opacity:.35}
+@media(prefers-reduced-motion:reduce){.luchik,.luchik-mini{animation:none!important}}
 </style></head><body><main id="v"></main><nav id="n"></nav><div id="t"></div>
 <script>
 /* ===== БАЗА ДЛЯ «НАЙТИ СОБЕСЕДНИКА» =====
@@ -143,6 +152,23 @@ const sc=()=>{saveLocal();if(db&&me.save)pdoc('chat').set({m:msgs.slice(-40)}).c
 const newAlias=()=>{const r=a=>a[Math.floor(Math.random()*a.length)];return r(['Тихий','Светлый','Мягкий','Добрый','Смелый','Лунный'])+' '+r(['Кедр','Ручей','Маяк','Рассвет','Вереск','Облако'])+' '+Math.floor(Math.random()*90+10)};
 const sys=()=>`Ты — Лучик, тёплый ИИ-спутник в приложении психологической поддержки OPORA. Отвечай по-русски, естественно и коротко (2–5 предложений), без шаблонов, лекций и осуждения; не соглашайся со всем автоматически; задавай один точный вопрос. Ты ИИ, не психолог и не врач, диагнозов не ставишь. Режим: ${MD[mode][1]}.${me.name?' Пользователя зовут '+me.name+'.':''}${me.facts.length?' Пользователь разрешил помнить: '+me.facts.join('; ')+'.':''}${crisis?' Есть признаки кризиса: спокойно спроси о безопасности прямо сейчас, предложи позвонить близкому или в экстренную службу 112, оставайся рядом.':''}`;
 
+const LUCHIK_EMOTIONS=['calm','joy','curious','care','support','friendly'];
+let luchikEmotion='friendly';
+function setLuchikEmotion(emotion){
+ const next=LUCHIK_EMOTIONS.includes(emotion)?emotion:'calm';
+ luchikEmotion=next;
+ ['homeLuchik','chatLuchik'].forEach(id=>{
+  const img=G(id);if(!img)return;
+  img.classList.add('switching');
+  img.src='/luchik/'+next+'.png';
+  img.onload=()=>img.classList.remove('switching');
+  img.onerror=()=>{img.src='/luchik/calm.png';img.classList.remove('switching')};
+ });
+}
+function preloadLuchik(){
+ LUCHIK_EMOTIONS.forEach(emotion=>{const img=new Image();img.src='/luchik/'+emotion+'.png'});
+}
+const modeEmotion={listen:'care',sort:'curious',advice:'curious',away:'friendly',grow:'calm'};
 async function init(){
  loadLocal();
  if(db){try{
@@ -155,7 +181,7 @@ async function init(){
  me.reg?go('home'):reg()}
 
 const fx=()=>[...V.children].forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.add('fx')});
-function go(t){tab=t;G('n').style.display='';clearTalk();clearInterval(bt);unsub&&unsub();unsub=0;Object.values(cu).forEach(f=>f());cu={};open.clear();
+function go(t){tab=t;if(t==='chat'&&!busy)setLuchikEmotion(modeEmotion[mode]||'care');G('n').style.display='';clearTalk();clearInterval(bt);unsub&&unsub();unsub=0;Object.values(cu).forEach(f=>f());cu={};open.clear();
  const n=G('n');if(!n.firstChild)n.innerHTML=NV.map(([k,i,l])=>`<button data-a=go data-v=${k} aria-label="${l}">${i}<span>${l}</span></button>`).join('');[...n.children].forEach(b=>b.classList.toggle('on',b.dataset.v==t));
  ({home,feed:feedV,chat:chatV,comm,prac,prof,talk,psy:psyV,contact:conV,prem:premV,adm:admV,ses:sesV})[t]();fx();scrollTo(0,0)}
 
@@ -163,7 +189,7 @@ function home(){
  const k=day(),days=[...Array(7)].map((_,i)=>new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10));
  const la=[...msgs].reverse().find(m=>m.r=='a'&&m.t),ML=['плохо','тревожно','нормально','хорошо','отлично'];
  V.innerHTML=`<div class=top><button class=ib data-a=go data-v=prof aria-label="Профиль"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button><div><h1>OPORA</h1><p class=m>Твоя психологическая опора</p></div><button class=ib data-a=go data-v=feed aria-label="Новое в ленте"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0112 0v6l2 1H4zM10 21h4"/></svg></button></div>
- <div class=hero><div class=orb></div><p class=m>Привет, ${E(me.name||me.alias)}. Я рядом.</p><button class="btn big" data-a=chat>✨ Поговорить с Лучиком</button><button class="btn ghost" data-a=sos>Мне сейчас плохо</button></div>
+ <div class=hero><img class="orb luchik" id="homeLuchik" src="/luchik/${luchikEmotion}.png" alt="Лучик"><p class=m>Привет, ${E(me.name||me.alias)}. Я рядом.</p><button class="btn big" data-a=chat>✨ Поговорить с Лучиком</button><button class="btn ghost" data-a=sos>Мне сейчас плохо</button></div>
  <div class=card><h2>Как ты себя чувствуешь?</h2><div class=mr>${MO.map((e,i)=>`<button class="mo ${moods[k]===i?'on':''}" data-a=mood data-v=${i}><i>${e}</i>${ML[i]}</button>`).join('')}</div>
  <div class=map>${days.map(d=>`<span>${moods[d]!=null?MO[moods[d]]:'·'}</span>`).join('')}</div></div>
  <div class="card ses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg><div><b>Личный сеанс</b><p class=m>5 000 ₸ / 60 мин</p></div><button class=chip data-a=go data-v=ses>Записаться</button></div>
@@ -175,13 +201,13 @@ function sesV(){
 
 const bub=m=>m.t?`<div class="b ${m.r}">${E(m.t)}</div>`:`<div class="b ${m.r}"><span class="typing"><i></i><i></i><i></i></span></div>`;
 function chatV(){
- V.innerHTML=`<h1>Лучик</h1><div class="chips sc">${Object.entries(MD).map(([k,x])=>`<button class="chip ${k==mode?'on':''}" data-a=mode data-v=${k}>${x[0]}</button>`).join('')}</div>${crisis?'<div class=card>Если ты в опасности прямо сейчас — позвони <a href="tel:112">112</a> или близкому человеку. Ты не обязан справляться в одиночку.</div>':''}<div id=log>${msgs.map(bub).join('')||'<p class=m>Напиши, что на душе. Я ИИ-спутник поддержки, а не психолог или врач, но я здесь, чтобы выслушать и помочь разобраться.</p>'}</div><div class=bar><textarea id=inp rows=1 placeholder="Напиши Лучику…" ${busy?'disabled':''}></textarea><button class=btn id=sbtn data-a=send ${busy?'disabled':''}>➤</button></div>`;
+ V.innerHTML=`<div class="chat-head"><img class="luchik-mini" id="chatLuchik" src="/luchik/${luchikEmotion}.png" alt="Лучик"><h1>Лучик</h1></div><div class="chips sc">${Object.entries(MD).map(([k,x])=>`<button class="chip ${k==mode?'on':''}" data-a=mode data-v=${k}>${x[0]}</button>`).join('')}</div>${crisis?'<div class=card>Если ты в опасности прямо сейчас — позвони <a href="tel:112">112</a> или близкому человеку. Ты не обязан справляться в одиночку.</div>':''}<div id=log>${msgs.map(bub).join('')||'<p class=m>Напиши, что на душе. Я ИИ-спутник поддержки, а не психолог или врач, но я здесь, чтобы выслушать и помочь разобраться.</p>'}</div><div class=bar><textarea id=inp rows=1 placeholder="Напиши Лучику…" ${busy?'disabled':''}></textarea><button class=btn id=sbtn data-a=send ${busy?'disabled':''}>➤</button></div>`;
  scrollTo(0,document.body.scrollHeight)}
 
 async function send(t){
  t=(t||'').trim();if(!t||busy)return;
  if(CR.test(t))crisis=1;
- const a={r:'a',t:''};msgs.push({r:'u',t},a);busy=1;chatV();
+ const a={r:'a',t:''};msgs.push({r:'u',t},a);busy=1;setLuchikEmotion('curious');chatV();
  [...G('log').children].slice(-2).forEach(e=>e.classList.add('n'));
  const h=msgs.slice(0,-1).slice(-20).map(m=>({role:m.r=='u'?'user':'assistant',content:m.t}));
  while(h.length&&h[0].role!='user')h.shift();
@@ -191,7 +217,7 @@ async function send(t){
   try{
    const r=await sample(sh,{cache:false,onText:({text})=>{a.t=text;const l=G('log');if(l&&tab=='chat'&&l.lastElementChild){l.lastElementChild.textContent=text;scrollTo(0,document.body.scrollHeight)}}});
    a.t=r.text;
-  }catch(e){a.t='Не получилось ответить. Попробуй ещё раз чуть позже.'}
+  }catch(e){a.t='Не получилось ответить. Попробуй ещё раз чуть позже.';setLuchikEmotion('calm')}
  }else{
   const endpoint=(me.aiUrl||DEFAULT_AI_URL).trim();
   try{
@@ -213,10 +239,12 @@ async function send(t){
     throw new Error(data.error||'Сервер ИИ не ответил (код '+resp.status+').');
    }
    a.t=(data.reply||'').trim()||'Я рядом. Расскажи чуть подробнее?';
+   setLuchikEmotion(data.emotion);
   }catch(e){
    a.t=e&&e.message&&e.message.includes('Failed to fetch')
     ?'Не удалось подключиться к серверу ИИ (/api/chat). Убедись, что приложение размещено с файлом api/chat.js и добавлен ключ GEMINI_API_KEY.'
-    :(e&&e.message||'Не получилось ответить. Попробуй ещё раз чуть позже.');
+     :(e&&e.message||'Не получилось ответить. Попробуй ещё раз чуть позже.');
+   setLuchikEmotion('calm');
   }
  }
  busy=0;sc();if(tab=='chat')chatV()}
@@ -370,8 +398,8 @@ const act={go,reg,
  chat:()=>go('chat'),
  sos:()=>{mode='listen';go('chat');send('Мне сейчас плохо.')},
  need:n=>{go('chat');send(n)},
- mode:m=>{mode=m;document.querySelectorAll('[data-a=mode]').forEach(b=>b.classList.toggle('on',b.dataset.v==m))},
- mood:i=>{moods[day()]=+i;saveLocal();db&&L('moods').doc(day()).set({v:+i}).catch(()=>{});document.querySelectorAll('.mo').forEach((b,j)=>b.classList.toggle('on',j==+i));V.querySelector('.map').lastElementChild.textContent=MO[+i]},
+ mode:m=>{mode=m;setLuchikEmotion(modeEmotion[m]||'calm');document.querySelectorAll('[data-a=mode]').forEach(b=>b.classList.toggle('on',b.dataset.v==m))},
+ mood:i=>{setLuchikEmotion(['care','support','calm','joy','joy'][+i]||'calm');moods[day()]=+i;saveLocal();db&&L('moods').doc(day()).set({v:+i}).catch(()=>{});document.querySelectorAll('.mo').forEach((b,j)=>b.classList.toggle('on',j==+i));V.querySelector('.map').lastElementChild.textContent=MO[+i]},
  send:()=>{const i=G('inp');const t=i.value;i.value='';send(t)},
  cat:c=>{cf=c;document.querySelectorAll('[data-a=cat]').forEach(b=>b.classList.toggle('on',b.dataset.v==c));db&&drawPosts()},
  post:async()=>{if(!db)return tip('Публикации появятся после подключения базы');const t=G('pt').value.trim();if(t.length<5)return tip('Напиши чуть подробнее');if(BAD.test(t))return tip('Без оскорблений, пожалуйста — здесь безопасно');
@@ -393,6 +421,7 @@ const act={go,reg,
  wipe:(v,b)=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='Нажми ещё раз — это необратимо';return}wipe()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey&&e.target.id=='inp'){e.preventDefault();act.send()}});
+preloadLuchik();
 init();
 fbInit();
 </script></body></html>
