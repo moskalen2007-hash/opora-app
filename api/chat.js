@@ -1,3 +1,5 @@
+const EMOTIONS = ['calm', 'joy', 'curious', 'care', 'support', 'friendly'];
+
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
@@ -16,9 +18,12 @@ export default async function handler(req, res) {
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const messages = Array.isArray(body.messages) ? body.messages.slice(-20) : [];
-    const systemText = typeof body.system === 'string' && body.system.trim()
+    const baseSystem = typeof body.system === 'string' && body.system.trim()
       ? body.system.slice(0, 1500)
       : 'Ты — Лучик, тёплый ИИ-спутник поддержки в приложении OPORA. Отвечай по-русски, коротко (2–5 предложений) и бережно.';
+
+    const systemText = `${baseSystem}
+В самом конце ответа ОБЯЗАТЕЛЬНО добавь на отдельной строке тег своей эмоции строго в формате [EMOTION:код], где код — одно из: calm (спокойствие), joy (радость), curious (любопытство/вопрос), care (забота/сочувствие), support (поддержка/настрой), friendly (дружелюбие).`;
 
     const contents = [];
     for (const m of messages) {
@@ -47,7 +52,7 @@ export default async function handler(req, res) {
         contents,
         generationConfig: {
           temperature: 0.75,
-          maxOutputTokens: 400
+          maxOutputTokens: 420
         }
       })
     });
@@ -63,18 +68,22 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: msg });
     }
 
-    const reply = data?.candidates?.[0]?.content?.parts
+    const rawReply = data?.candidates?.[0]?.content?.parts
       ?.map(p => p.text || '')
       .join('')
-      .trim();
+      .trim() || '';
 
-    if (!reply) {
-      return res.status(200).json({
-        reply: 'Я рядом. Мне важно понять, как ты сейчас — можешь переформулировать чуть иначе?'
-      });
+    let emotion = body.crisis ? 'care' : 'calm';
+    const match = rawReply.match(/\[EMOTION:\s*([a-z]+)\s*\]\s*$/i);
+    if (match && EMOTIONS.includes(match[1].toLowerCase())) {
+      emotion = match[1].toLowerCase();
     }
 
-    return res.status(200).json({ reply });
+    const reply = rawReply
+      .replace(/\[EMOTION:\s*[a-z]+\s*\]/gi, '')
+      .trim() || 'Я рядом. Мне важно понять, как ты сейчас — можешь переформулировать чуть иначе?';
+
+    return res.status(200).json({ reply, emotion });
   } catch (err) {
     return res.status(500).json({
       error: 'Внутренняя ошибка сервера. Попробуй ещё раз чуть позже.'
