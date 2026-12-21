@@ -1,0 +1,332 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>OPORA — опора рядом</title>
+<meta name="description" content="OPORA — приложение психологической поддержки: ИИ-спутник Лучик, анонимное сообщество, практики, личный дневник и карта настроения.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eceefb;--cd:rgba(255,255,255,.42);--sd:#efe8dd;--ink:#1f1f2b;--mu:#5b5a6c;--lv:#8f7bf0;--l2:rgba(160,140,245,.3);--sk:#b9d8f6;--ln:rgba(255,255,255,.7);--hl:rgba(255,255,255,.5);--bt:#7a63e8;--e:cubic-bezier(.22,1,.36,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c0c15;--cd:rgba(46,46,70,.45);--sd:#2d2c35;--ink:#f5f3ff;--mu:#b3b1c6;--lv:#a894ff;--l2:rgba(140,120,235,.35);--sk:#1d3a58;--ln:rgba(255,255,255,.15);--hl:rgba(255,255,255,.1);--bt:#6c55de}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c0c15;--cd:rgba(46,46,70,.45);--sd:#2d2c35;--ink:#f5f3ff;--mu:#b3b1c6;--lv:#a894ff;--l2:rgba(140,120,235,.35);--sk:#1d3a58;--ln:rgba(255,255,255,.15);--hl:rgba(255,255,255,.1);--bt:#6c55de}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(55vmax 55vmax at 0% 0%,var(--l2),transparent 65%),radial-gradient(50vmax 50vmax at 100% 35%,var(--sk),transparent 65%),radial-gradient(55vmax 45vmax at 10% 100%,var(--l2),transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 -apple-system,"SF Pro Display",system-ui,"Segoe UI",sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px 160px}
+h1{font-size:26px;margin:8px 0}h2{font-size:17px;margin:22px 0 8px}
+.m{color:var(--mu);font-size:14px;margin:4px 0}
+.hero{text-align:center;padding:12px 0}
+.orb{width:120px;height:120px;margin:10px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--lv) 45%,var(--sk));box-shadow:0 0 60px var(--lv);animation:gl 8s ease-in-out infinite}
+@keyframes gl{50%{transform:scale(1.07);box-shadow:0 0 90px var(--lv)}}
+.orb.br{animation:br 19s linear infinite;box-shadow:0 0 40px var(--lv)}
+@keyframes br{0%,100%{transform:scale(.6)}21%,58%{transform:scale(1)}}
+.btn{border:0;border-radius:16px;background:var(--ink);color:var(--bg);padding:12px 18px;font:inherit;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+.big{display:block;width:100%;padding:16px;font-size:18px;margin-bottom:10px}
+.ghost{background:var(--l2);color:var(--ink);width:100%;display:block}
+.card{display:block;background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:14px;margin:10px 0;font:inherit;color:inherit;text-align:left;width:100%;box-sizing:border-box}
+button.card{cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row input[type=text],.row input:not([type]),.row select{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--ln);background:var(--cd);color:var(--ink);border-radius:20px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on,.mo.on{background:var(--l2);border-color:var(--lv)}
+.mo{font-size:28px;background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:8px 12px;cursor:pointer}
+.map{display:flex;justify-content:space-between;font-size:22px;margin-top:10px;color:var(--mu)}
+textarea,input,select{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:14px;padding:10px;background:var(--cd);color:var(--ink);font:inherit}
+.b{max-width:85%;padding:10px 14px;border-radius:18px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.b.u{background:var(--l2);margin-left:auto}.b.a{background:var(--cd);border:1px solid var(--ln)}
+.typing{display:inline-flex;gap:4px;align-items:center;padding:4px 2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mu);animation:dot 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,80%,100%{opacity:.3;transform:scale(.85)}40%{opacity:1;transform:scale(1.1)}}
+.bar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;padding:8px 16px;display:flex;gap:8px;background:var(--bg);box-sizing:border-box;align-items:flex-end}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--cd);border-top:1px solid var(--ln);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{background:none;border:0;color:var(--mu);font:11px system-ui,sans-serif;cursor:pointer}
+nav button.on{color:var(--ink);font-weight:600}
+#t{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;text-align:center;max-width:85vw}
+a{color:var(--lv)}
+.card,.chip,.mo,.b,nav,textarea,input:not([type=checkbox]),select,#t{-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);background:linear-gradient(135deg,var(--hl),transparent 45%),var(--cd);border:1px solid var(--ln);box-shadow:inset 0 1px 0 var(--hl),0 10px 32px rgba(70,50,140,.14)}
+.card{border-radius:26px}.chip{border-radius:999px}.mo,.b{border-radius:22px}textarea,input:not([type=checkbox]),select{border-radius:18px}
+.btn{background:linear-gradient(160deg,rgba(255,255,255,.5),transparent 55%),var(--bt);color:#fff;font-weight:600;border:1px solid rgba(255,255,255,.5);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px rgba(110,90,230,.38)}
+.btn.ghost{background:linear-gradient(160deg,var(--hl),transparent 55%),var(--cd);color:var(--ink);border:1px solid var(--ln);box-shadow:inset 0 1px 0 var(--hl),0 8px 24px rgba(70,50,140,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:456px;margin:auto;padding:6px;border-radius:32px;z-index:10}
+nav button{border-radius:24px;padding:6px 12px;transition:background .25s}nav button.on{background:var(--l2);box-shadow:inset 0 1px 0 var(--hl)}
+.bar{bottom:calc(86px + env(safe-area-inset-bottom,0px));background:none;z-index:9}
+button{transition:transform .15s}button:active{transform:scale(.96)}
+#t{color:var(--ink);bottom:160px}
+html{scroll-behavior:smooth}
+main{padding:28px 22px 180px}
+h1{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:8px 0 4px}
+h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:34px 0 12px}
+.m{font-size:13px}.card{padding:18px;margin:14px 0}.hero{padding:28px 0 8px}.orb{width:132px;height:132px;margin:8px auto 28px}
+.card,.chip,.mo,.b,nav,textarea,input:not([type=checkbox]),select,#t{box-shadow:inset 0 1px 0 var(--hl),0 6px 24px rgba(70,50,140,.08)}
+.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:4px 22px 10px}.sc::-webkit-scrollbar{display:none}.sc .chip{flex:none}
+.opt{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--e),opacity .3s}.card:focus-within .opt{grid-template-rows:1fr;opacity:1}.opt>div{overflow:hidden;min-height:0}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.fx{animation:in .7s var(--e) backwards;animation-delay:calc(var(--i,0)*60ms)}.b.n{animation:pop .45s var(--e) backwards}
+.chip,.mo,.btn,.card,nav button,textarea,input,select{transition:transform .3s var(--e),background .35s var(--e),box-shadow .35s var(--e),border-color .3s,opacity .3s}
+@media(hover:hover){.chip:hover,.mo:hover,button.card:hover{transform:translateY(-2px)}}
+button:active{transform:scale(.96)}
+textarea:focus,input:focus,select:focus{outline:0;border-color:var(--lv);box-shadow:inset 0 1px 0 var(--hl),0 0 0 4px var(--l2)}
+.fd{cursor:pointer}.fd b{display:block;font-size:18px;margin:4px 0 6px}.ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}.fd.open .ex{grid-template-rows:1fr}.ex>div{overflow:hidden;min-height:0}
+nav{padding:6px 8px;justify-content:space-between}nav button{display:flex;align-items:center;padding:9px 8px;font:17px system-ui,sans-serif}nav button span{font:600 13px system-ui,sans-serif;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .45s var(--e),margin .45s var(--e)}nav button.on span{max-width:90px;margin-left:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><main id="v"></main><nav id="n"></nav><div id="t"></div>
+<script>
+const G=i=>document.getElementById(i),V=G('v');
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MO=['😞','😟','😐','🙂','😊'];
+const CAT=['Отношения и любовь','Семья','Тревога и стресс','Одиночество','Самооценка','Личностный рост','Учёба и работа','Бизнес и реализация','Просто хочу поговорить'];
+const NEED=['Мне тревожно','Мне грустно','Я чувствую одиночество','У меня проблемы в отношениях','Я не могу принять решение','Мне нужно выговориться','Я злюсь и не могу успокоиться','Я потерял мотивацию','Я не понимаю себя','Мне нужна поддержка'];
+const MD={listen:['Выслушай','человек хочет выговориться: не давай советов, отражай чувства'],advice:['Совет','нужен конкретный совет и ясные шаги'],sort:['Разобраться','помогай разобраться вопросами и взглядом с разных сторон'],away:['Отвлечь','человек хочет отвлечься: лёгкий тёплый разговор'],grow:['Расти','работа над собой: рефлексия и упражнения']};
+const PR=[
+{i:'🌬️',t:'Дыхание 4-7-8',b:'быстро снижает тревогу',br:1,s:['Вдох носом — 4 секунды','Задержка — 7 секунд','Медленный выдох — 8 секунд','Повтори 4 цикла']},
+{i:'🪨',t:'Заземление 5-4-3-2-1',b:'возвращает в «здесь и сейчас»',s:['Назови 5 вещей, которые видишь','4 вещи, которых можешь коснуться','3 звука','2 запаха','1 вкус']},
+{i:'📓',t:'Дневник эмоций',b:'помогает назвать чувство',w:1,s:['Что я чувствую?','Насколько сильно, от 1 до 10?','Что к этому привело?']},
+{i:'🙏',t:'Дневник благодарности',b:'смещает фокус на хорошее',w:1,s:['Назови 3 вещи за день, за которые ты благодарен','Почему они важны?']},
+{i:'💭',t:'Тревожные мысли',b:'проверяет мысль на реалистичность',w:1,s:['Запиши тревожную мысль','Какие факты за и против?','Что ты сказал бы другу?','Сформулируй мысль реалистичнее']},
+{i:'🧘',t:'Осознанность 2 минуты',b:'успокаивает поток мыслей',s:['Сядь удобно и закрой глаза','Следи за дыханием','Мысль увела в сторону — мягко вернись к дыханию']},
+{i:'🌙',t:'Рефлексия дня',b:'помогает подвести итоги',w:1,s:['Что было хорошего?','Что далось тяжело?','Что я возьму в завтра?']},
+{i:'🚧',t:'Личные границы',b:'учит говорить «нет» без вины',w:1,s:['Где меня задевают или используют?','Чего я хочу в этой ситуации?','Как сказать об этом спокойно?']}];
+const BAD=/сука|бляд|хуй|пизд|ебан|мудак|ублюд|сдохни|дебил|тварь/i,CR=/суицид|покончить с собой|не хочу жить|убить себя|вред себе|убью/i;
+const NV=[['home','🏠','Главная'],['feed','📰','Лента'],['chat','✨','Лучик'],['comm','🫂','Сообщество'],['prac','🌿','Практики'],['prof','👤','Профиль']];
+const LS_KEY='opora_state_v1';
+const DEFAULT_AI_URL='/api/chat';
+
+let db=null,sample=null,uid='guest',own=0,me={alias:'',save:true,facts:[],aiUrl:''},msgs=[],mode='listen',tab='home',moods={},diary=[],busy=0,cf='',crisis=0,P=[],CM={},open=new Set,cu={},unsub,bt,pi=null,TK={us:[]},AR=[],PL=[];
+const day=()=>new Date().toISOString().slice(0,10),D=()=>'data/users/'+uid;
+const pdoc=p=>db.doc(D()+'/'+p),L=n=>db.collection(D()+'/lists/'+n);
+const tip=s=>{const t=G('t');t.textContent=s;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2800)};
+const ago=ts=>{const m=(Date.now()-ts)/6e4;return m<1?'сейчас':m<60?Math.round(m)+' мин':m<1440?Math.round(m/60)+' ч':Math.round(m/1440)+' дн'};
+const saveLocal=()=>{try{localStorage.setItem(LS_KEY,JSON.stringify({me,msgs:me.save?msgs.slice(-40):[],moods,diary,crisis}))}catch(e){}};
+const loadLocal=()=>{try{const raw=localStorage.getItem(LS_KEY);if(!raw)return;const s=JSON.parse(raw);if(s.me)me={...me,...s.me};if(Array.isArray(s.msgs))msgs=s.msgs;if(s.moods)moods=s.moods;if(Array.isArray(s.diary))diary=s.diary;if(s.crisis)crisis=s.crisis}catch(e){}};
+const sm=()=>{saveLocal();if(db)pdoc('profile').set(me).catch(()=>{})};
+const sc=()=>{saveLocal();if(db&&me.save)pdoc('chat').set({m:msgs.slice(-40)}).catch(()=>{})};
+const newAlias=()=>{const r=a=>a[Math.floor(Math.random()*a.length)];return r(['Тихий','Светлый','Мягкий','Добрый','Смелый','Лунный'])+' '+r(['Кедр','Ручей','Маяк','Рассвет','Вереск','Облако'])+' '+Math.floor(Math.random()*90+10)};
+const sys=()=>`Ты — Лучик, тёплый ИИ-спутник в приложении психологической поддержки OPORA. Отвечай по-русски, естественно и коротко (2–5 предложений), без шаблонов, лекций и осуждения; не соглашайся со всем автоматически; задавай один точный вопрос. Ты ИИ, не психолог и не врач, диагнозов не ставишь. Режим: ${MD[mode][1]}.${me.name?' Пользователя зовут '+me.name+'.':''}${me.facts.length?' Пользователь разрешил помнить: '+me.facts.join('; ')+'.':''}${crisis?' Есть признаки кризиса: спокойно спроси о безопасности прямо сейчас, предложи позвонить близкому или в экстренную службу 112, оставайся рядом.':''}`;
+
+async function init(){
+ loadLocal();
+ try{
+  if(typeof claude!=='undefined'&&claude.use){
+   db=await claude.use('db');
+   sample=await claude.use('sample');
+   const u=await claude.use('user');
+   if(u){uid=await u.id();own=await u.isOwner()}
+  }
+ }catch(e){}
+ if(db){try{
+  const p=await pdoc('profile').get();if(p.exists)me={...me,...p.data()};
+  const c=await pdoc('chat').get();if(c.exists)msgs=c.data().m||[];
+  (await L('moods').get()).docs.forEach(d=>moods[d.id]=d.data().v);
+  diary=(await L('diary').orderBy('ts','desc').get()).docs.map(d=>({id:d.id,...d.data()}));
+ }catch(e){}}
+ if(!me.alias){me.alias=newAlias();sm()}
+ me.reg?go('home'):reg()}
+
+const fx=()=>[...V.children].forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.add('fx')});
+function go(t){tab=t;G('n').style.display='';clearTalk();clearInterval(bt);unsub&&unsub();unsub=0;Object.values(cu).forEach(f=>f());cu={};open.clear();
+ const n=G('n');if(!n.firstChild)n.innerHTML=NV.map(([k,i,l])=>`<button data-a=go data-v=${k} aria-label="${l}">${i}<span>${l}</span></button>`).join('');[...n.children].forEach(b=>b.classList.toggle('on',b.dataset.v==t));
+ ({home,feed:feedV,chat:chatV,comm,prac,prof,talk,psy:psyV,contact:conV,prem:premV,adm:admV})[t]();fx();scrollTo(0,0)}
+
+function home(){
+ const k=day(),days=[...Array(7)].map((_,i)=>new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10));
+ const la=[...msgs].reverse().find(m=>m.r=='a'&&m.t);
+ V.innerHTML=`<h1>Привет, ${E(me.name||me.alias)}</h1><p class=m>Ты не один. Я рядом.</p>
+ <div class=hero><div class=orb></div><button class="btn big" data-a=chat>Поговорить с Лучиком</button><button class="btn ghost" data-a=sos>Мне сейчас плохо</button></div>
+ ${la?`<button class=card data-a=chat><span class=m>Продолжить разговор</span><br>«${E(la.t.slice(0,90))}${la.t.length>90?'…':''}»</button>`:''}
+ <h2>Как ты себя чувствуешь?</h2><div class=row>${MO.map((e,i)=>`<button class="mo ${moods[k]===i?'on':''}" data-a=mood data-v=${i}>${e}</button>`).join('')}</div>
+ <div class=map>${days.map(d=>`<span>${moods[d]!=null?MO[moods[d]]:'·'}</span>`).join('')}</div>
+ <h2>Мне нужна помощь</h2><div class="chips sc">${NEED.map(n=>`<button class=chip data-a=need data-v="${E(n)}">${E(n)}</button>`).join('')}</div>
+ `}
+
+const bub=m=>m.t?`<div class="b ${m.r}">${E(m.t)}</div>`:`<div class="b ${m.r}"><span class="typing"><i></i><i></i><i></i></span></div>`;
+function chatV(){
+ V.innerHTML=`<h1>Лучик</h1><div class="chips sc">${Object.entries(MD).map(([k,x])=>`<button class="chip ${k==mode?'on':''}" data-a=mode data-v=${k}>${x[0]}</button>`).join('')}</div>${crisis?'<div class=card>Если ты в опасности прямо сейчас — позвони <a href="tel:112">112</a> или близкому человеку. Ты не обязан справляться в одиночку.</div>':''}<div id=log>${msgs.map(bub).join('')||'<p class=m>Напиши, что на душе. Я ИИ-спутник поддержки, а не психолог или врач, но я здесь, чтобы выслушать и помочь разобраться.</p>'}</div><div class=bar><textarea id=inp rows=1 placeholder="Напиши Лучику…" ${busy?'disabled':''}></textarea><button class=btn id=sbtn data-a=send ${busy?'disabled':''}>➤</button></div>`;
+ scrollTo(0,document.body.scrollHeight)}
+
+async function send(t){
+ t=(t||'').trim();if(!t||busy)return;
+ if(CR.test(t))crisis=1;
+ const a={r:'a',t:''};msgs.push({r:'u',t},a);busy=1;chatV();
+ [...G('log').children].slice(-2).forEach(e=>e.classList.add('n'));
+ const h=msgs.slice(0,-1).slice(-20).map(m=>({role:m.r=='u'?'user':'assistant',content:m.t}));
+ while(h.length&&h[0].role!='user')h.shift();
+
+ if(sample){
+  const sh=h.map((m,i)=>i===0?{...m,content:sys()+'\n\n---\n'+m.content}:m);
+  try{
+   const r=await sample(sh,{cache:false,onText:({text})=>{a.t=text;const l=G('log');if(l&&tab=='chat'&&l.lastElementChild){l.lastElementChild.textContent=text;scrollTo(0,document.body.scrollHeight)}}});
+   a.t=r.text;
+  }catch(e){a.t='Не получилось ответить. Попробуй ещё раз чуть позже.'}
+ }else{
+  const endpoint=(me.aiUrl||DEFAULT_AI_URL).trim();
+  try{
+   const resp=await fetch(endpoint,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+     messages:h,
+     mode,
+     name:me.name||'',
+     facts:me.facts||[],
+     crisis:Boolean(crisis),
+     system:sys()
+    })
+   });
+   const data=await resp.json().catch(()=>({}));
+   if(!resp.ok){
+    if(resp.status===429)throw new Error('Слишком много сообщений подряд. Подожди немного и попробуй снова.');
+    throw new Error(data.error||'Сервер ИИ не ответил (код '+resp.status+').');
+   }
+   a.t=(data.reply||'').trim()||'Я рядом. Расскажи чуть подробнее?';
+  }catch(e){
+   a.t=e&&e.message&&e.message.includes('Failed to fetch')
+    ?'Не удалось подключиться к серверу ИИ (/api/chat). Убедись, что приложение размещено с файлом api/chat.js и добавлен ключ GEMINI_API_KEY.'
+    :(e&&e.message||'Не получилось ответить. Попробуй ещё раз чуть позже.');
+  }
+ }
+ busy=0;sc();if(tab=='chat')chatV()}
+
+const likes=p=>Object.keys(p).filter(k=>k.startsWith('l_')&&p[k]).length,reps=p=>Object.keys(p).filter(k=>k.startsWith('r_')&&p[k]).length;
+function comm(){
+ V.innerHTML=`<h1>Сообщество</h1><p class=m>Анонимно. Ты здесь как «${E(me.alias)}».</p><button class=card data-a=talk>🤝 <b>Найти собеседника</b><div class=m>Анонимный разговор с живым человеком</div></button>
+ <div class=card><textarea id=pt rows=3 placeholder="Расскажи, чем хочешь поделиться…"></textarea><div class=opt><div class=row style="margin-top:8px"><select id=pc>${CAT.map(c=>`<option>${c}</option>`).join('')}</select><label class=m style="white-space:nowrap"><input type=checkbox id=pcl style="width:auto"> закрыть комментарии</label><button class=chip data-a=alone>Я не один</button><button class=btn data-a=post>Опубликовать</button></div></div></div><div id=ao></div>
+ <div class="chips sc"><button class="chip ${cf?'':'on'}" data-a=cat data-v="">Все</button>${CAT.map(c=>`<button class="chip ${cf==c?'on':''}" data-a=cat data-v="${c}">${c}</button>`).join('')}</div><div id=posts><p class=m>Загрузка…</p></div>`;
+ if(!db){G('posts').innerHTML='<p class=m>Общая лента сообщества включается при подключении базы данных (например, Firebase или Supabase). Пока все остальные разделы и Лучик работают автономно.</p>';return}
+ unsub=db.collection('posts').orderBy('ts','desc').limit(60).onSnapshot(s=>{P=s.docs.map(d=>({id:d.id,...d.data()}));const f=document.activeElement;if(f&&f.tagName=='INPUT'&&G('posts').contains(f))return;drawPosts()},()=>{G('posts').textContent='Не удалось загрузить.'})}
+function drawPosts(){
+ G('posts').innerHTML=P.filter(p=>(!cf||p.c==cf)&&reps(p)<3).map(p=>`<div class=card><div class=m>${E(p.a)} · ${E(p.c)} · ${ago(p.ts)}</div><p>${E(p.t)}</p><div class=row><button class="chip ${p['l_'+uid]?'on':''}" data-a=like data-v=${p.id}>🤍 Поддерживаю ${likes(p)||''}</button>${p.cc?'':`<button class=chip data-a=cm data-v=${p.id}>💬 Комментарии</button>`}<button class=chip data-a=rep data-v=${p.id}>⚑ Пожаловаться</button></div><div id=c_${p.id}></div></div>`).join('')||'<p class=m>Пока пусто — напиши первым.</p>';
+ open.forEach(oc)}
+const fc=id=>{const l=G('cl_'+id);if(l)l.innerHTML=(CM[id]||[]).map(c=>`<p class=m><b>${E(c.a)}</b>: ${E(c.t)}</p>`).join('')};
+function oc(id){const c=G('c_'+id);if(!c)return;
+ c.innerHTML=`<div id=cl_${id}></div><div class=row><input id=ci_${id} placeholder="Ответить анонимно"><button class=btn data-a=cs data-v=${id}>➤</button></div>`;fc(id);
+ if(!cu[id])cu[id]=db.collection('posts/'+id+'/comments').orderBy('ts').onSnapshot(s=>{CM[id]=s.docs.map(d=>d.data());fc(id)})}
+
+function prac(){
+ if(pi==null){V.innerHTML='<h1>Практики</h1>'+PR.map((p,i)=>`<button class=card data-a=pr data-v=${i}><b>${p.i} ${p.t}</b><div class=m>Польза: ${p.b}</div></button>`).join('');return}
+ const p=PR[pi];
+ V.innerHTML=`<button class=chip data-a=pb>← Назад</button><h1>${p.i} ${p.t}</h1><p class=m>Польза: ${p.b}</p>${p.br?'<div class="orb br"></div><h2 id=bl style="text-align:center">Приготовься</h2>':''}<ol>${p.s.map(s=>`<li>${s}</li>`).join('')}</ol>${p.w?'<textarea id=px rows=4 placeholder="Твои ответы…"></textarea><p><button class=btn data-a=pw>Сохранить в дневник</button></p>':''}`;
+ if(p.br){const t0=Date.now();bt=setInterval(()=>{const s=((Date.now()-t0)/1000)%19,l=G('bl');if(l)l.textContent=s<4?'Вдох':s<11?'Задержка':'Выдох'},300)}}
+
+async function addD(t,x){const e={t,x,ts:Date.now()};if(db){try{e.id=(await L('diary').add(e)).id}catch(_){}}e.id=e.id||'l'+e.ts;diary.unshift(e);saveLocal()}
+function prof(){
+ V.innerHTML=`<h1>Профиль</h1><button class=card data-a=psy>👩‍⚕️ <b>Психологи</b><div class=m>Консультации специалистов</div></button><button class=card data-a=contact>💬 <b>Связь с Артемом</b><div class=m>Главный психолог OPORA</div></button><button class=card data-a=prem>⭐ <b>OPORA Premium</b><div class=m>Скоро</div></button>${own?'<button class=card data-a=adm>🛡 <b>Панель владельца</b><div class=m>Жалобы, обращения, заявки</div></button>':''}<p><button class=chip data-a=reg>Изменить анкету и интересы</button></p><p class=m>Твой анонимный псевдоним</p><div class=row><input id=al value="${E(me.alias)}" maxlength=24><button class=btn data-a=sa>Сохранить</button></div>
+ <h2>Приватность</h2><label><input type=checkbox data-a=sv ${me.save?'checked':''} style="width:auto"> Сохранять историю разговоров с Лучиком</label>
+ <h2>Что Лучик может помнить</h2>${me.facts.map((f,i)=>`<div class=row><span style="flex:1">${E(f)}</span><button class=chip data-a=fd data-v=${i}>✕</button></div>`).join('')}<div class=row style="margin-top:8px"><input id=fi placeholder="Например: готовлюсь к экзаменам"><button class=btn data-a=fa>+</button></div>
+ <h2>Личный дневник</h2><textarea id=dx rows=3 placeholder="Запиши мысли…"></textarea><p><button class=btn data-a=da>Сохранить запись</button></p>${diary.map(e=>`<div class=card><div class=m>${E(e.t)} · ${ago(e.ts)}</div><p>${E(e.x)}</p><div class=row><button class=chip data-a=dz data-v=${e.id}>Разобрать с Лучиком</button><button class=chip data-a=dd data-v=${e.id}>Удалить</button></div></div>`).join('')}
+ <h2>Адрес ИИ-сервера (для разработчика)</h2><div class=row><input id=aiu value="${E(me.aiUrl||'')}" placeholder="/api/chat (по умолчанию)"><button class=chip data-a=sai>OK</button></div>
+ <h2>Данные</h2><button class=chip data-a=wipe>Удалить все мои данные</button><p class=m>OPORA — ИИ-помощник, а не замена психологу или врачу. Если ты в опасности — звони 112. Кризисная поддержка всегда бесплатна.</p>`}
+async function wipe(){
+ if(db){try{await pdoc('profile').delete();await pdoc('chat').delete();for(const n of['moods','diary']){const s=await L(n).get();await Promise.all(s.docs.map(d=>L(n).doc(d.id).delete()))}}catch(e){}}
+ try{localStorage.removeItem(LS_KEY)}catch(e){}
+ me={alias:newAlias(),save:true,facts:[],aiUrl:''};msgs=[];moods={};diary=[];crisis=0;sm();tip('Данные удалены');reg()}
+
+const TOP=['Тревога','Стресс','Сон','Осознанность','Самооценка','Отношения','Мотивация','Одиночество'];
+const FD=[
+{c:'Тревога',t:'Тревога — это сигнал, а не приговор',m:2,x:'Тревога должна предупреждать об опасности, но часто преувеличивает риск. Назови эмоцию вслух: «Я чувствую тревогу». Название чувства обычно снижает его накал. Затем спроси себя: что из этого уже происходит, а что только предположение?',p:4},
+{c:'Стресс',t:'Выдох длиннее вдоха',m:2,x:'Когда напряжение растёт, дыхание сбивается. Удлинённый выдох помогает телу переключиться в режим покоя. Вдыхай на 4 счёта, выдыхай на 6–8. Двух минут достаточно, чтобы почувствовать разницу.',p:0},
+{c:'Сон',t:'Вечерний ритуал для спокойного сна',m:3,x:'Мозгу нужен сигнал, что день закончился. Ложись в одно и то же время, приглуши свет и убери экран за 30–60 минут до сна. Запиши дела на завтра, чтобы не держать их в голове.'},
+{c:'Осознанность',t:'Заземление за одну минуту',m:1,x:'Когда мысли разбегаются, вернись в тело. Найди 5 предметов, которые видишь, 4 — которых можешь коснуться, 3 звука, 2 запаха и 1 вкус. Это возвращает внимание в «здесь и сейчас».',p:1},
+{c:'Самооценка',t:'Говори с собой, как с другом',m:2,x:'Внутренний критик часто звучит жёстче, чем мы позволили бы себе с близким. Представь, что тот же промах допустил друг. Что бы ты ему сказал? Попробуй сказать это себе.'},
+{c:'Отношения',t:'Я-сообщения вместо обвинений',m:3,x:'Фраза «ты никогда меня не слушаешь» вызывает защиту. Попробуй иначе: «Мне тяжело, когда меня перебивают, мне важно договорить». Так ты говоришь о чувствах и потребности, и шанс быть услышанным выше.',p:7},
+{c:'Мотивация',t:'Начни с двух минут',m:2,x:'Когда нет сил, большая задача кажется неподъёмной. Договорись с собой: только две минуты. Начать сложнее всего, после старта идти легче. Захочется остановиться — остановись без вины.'},
+{c:'Одиночество',t:'Одиночество знакомо многим',m:3,x:'Чувство одиночества испытывает большинство людей, и оно не значит, что с тобой что-то не так. Помогают маленькие шаги: написать одному человеку, ответить в сообществе, выйти на прогулку среди людей.'},
+{c:'Стресс',t:'Десять минут на прогулку',m:1,x:'Короткая прогулка помогает сменить обстановку и разгрузить голову. Не нужно считать шаги и слушать подкасты. Посмотри вокруг, почувствуй ритм шагов. Десять минут могут поднять настроение.'},
+{c:'Тревога',t:'Время для беспокойства',m:3,x:'Если тревожные мысли крутятся весь день, выдели им 15 минут в одно и то же время. Когда мысль появляется раньше, запиши её и отложи. Так беспокойство перестаёт занимать весь день.',p:4}];
+let ff=null,tsel=new Set;
+function reg(){
+ tsel=new Set(me.topics||[]);G('n').style.display='none';
+ V.innerHTML=`<h1>Добро пожаловать</h1><p class=m>Создай профиль за минуту. Анкета видна только тебе.</p><h2>Как к тебе обращаться</h2><input id=rn maxlength=24 placeholder="Имя (необязательно)" value="${E(me.name||'')}"><h2>Анонимный псевдоним</h2><div class=row><input id=ra maxlength=24 value="${E(me.alias)}"><button class=chip data-a=dice>🎲</button></div><h2>Что тебе близко</h2><div class=chips>${TOP.map(t=>`<button class="chip ${tsel.has(t)?'on':''}" data-a=tp data-v="${t}">${t}</button>`).join('')}</div><h2>Согласие</h2><label class=m><input type=checkbox id=rs style="width:auto" ${me.save!==false?'checked':''}> Лучик может сохранять историю разговоров</label><br><label class=m><input type=checkbox id=rk style="width:auto"> Я понимаю, что OPORA — ИИ-помощник, а не психолог или врач</label><p><button class="btn big" data-a=rgo>Начать</button></p><p><button class=chip data-a=skip>Пропустить пока</button></p>`;fx();scrollTo(0,0)}
+function feedV(){
+ if(ff===null)ff=(me.topics||[]).length?'my':'';
+ const ch=[...((me.topics||[]).length?[['my','Для тебя']]:[]),['','Все'],...TOP.map(t=>[t,t])];
+ V.innerHTML=`<h1>Лента</h1><p class=m>Коротко о психологии и спокойствии. Общая информация, не медицинский совет.</p><div class="chips sc">${ch.map(([k,l])=>`<button class="chip ${ff==k?'on':''}" data-a=ff data-v="${k}">${l}</button>`).join('')}</div><div id=fl></div>`;drawF()}
+function drawF(){
+ const T=me.topics||[],all=FD.map((p,i)=>({...p,i})),l=all.filter(p=>!ff||(ff=='my'?T.includes(p.c):p.c==ff));
+ G('fl').innerHTML=(l.length?l:all).map(p=>{const k=p.x.indexOf('. ')+1;return `<div class="card fd" data-a=fo data-v=${p.i}><div class=m>${p.c} · ${p.m} мин</div><b>${p.t}</b><div class=m>${p.x.slice(0,k)}</div><div class=ex><div><p>${p.x.slice(k)}</p><div class=row><button class=chip data-a=fq data-v=${p.i}>Обсудить с Лучиком</button>${p.p!=null?`<button class=chip data-a=fp data-v=${p.p}>Практика</button>`:''}</div></div></div></div>`}).join('')}
+function clearTalk(){if(!TK.on)return;TK.us.forEach(f=>f());TK.us=[];clearInterval(TK.hb);TK.rid=TK.lk=TK.on=0;db&&db.doc('queue/'+uid).delete().catch(()=>{})}
+function talk(){
+ clearTalk();
+ V.innerHTML=`<button class=chip data-a=go data-v=comm>← Назад</button><h1>Найти собеседника</h1><p class=m>Анонимный разговор с живым человеком. Ты — «${E(me.alias)}». Не делись личными данными.</p><select id=tt><option value="">Любая тема</option>${CAT.map(c=>`<option>${c}</option>`).join('')}</select><p><button class="btn big" data-a=tfind>Найти собеседника</button></p><div id=tb>${db?'':'<p class=m>Для разговора с живыми людьми нужна общая база данных. Сейчас ты можешь поговорить с Лучиком в любое время.</p>'}</div>`;fx()}
+async function match(q){TK.lk=1;try{const g=await db.doc('queue/'+q.u).get();if(!g.exists){TK.lk=0;return}await db.doc('rooms/'+[uid,q.u].sort().join('_')).set({m:[uid,q.u],n:[me.alias,q.a],ts:Date.now()});db.doc('queue/'+q.u).delete().catch(()=>{});db.doc('queue/'+uid).delete().catch(()=>{})}catch(e){TK.lk=0}}
+function enter(r){
+ TK.rid=r.id;TK.pu=r.m.find(x=>x!=uid);clearInterval(TK.hb);db.doc('queue/'+uid).delete().catch(()=>{});
+ V.innerHTML=`<h1>${E(r.n[r.m.indexOf(uid)^1])}</h1><p class=m>Анонимный разговор. Не делись личными данными.</p><div class=chips><button class=chip data-a=tend>Завершить</button><button class=chip data-a=trep>Пожаловаться</button><button class=chip data-a=tblk>Заблокировать</button></div><div id=tl></div><div class=bar><textarea id=ti rows=1 placeholder="Сообщение…"></textarea><button class=btn data-a=tsend>➤</button></div>`;fx();
+ TK.us.push(db.collection('rooms/'+r.id+'/msgs').orderBy('ts').onSnapshot(s=>{G('tl').innerHTML=s.docs.map(d=>d.data()).map(m=>`<div class="b ${m.u==uid?'u':'a'}">${E(m.t)}</div>`).join('');scrollTo(0,document.body.scrollHeight)}));
+ TK.us.push(db.doc('rooms/'+r.id).onSnapshot(s=>{if(s.exists&&s.data().end&&!G('te')){G('tl').insertAdjacentHTML('afterend','<p class=m id=te>Разговор завершён.</p>');G('ti').disabled=true}}))}
+function psyV(){
+ V.innerHTML=`<button class=chip data-a=go data-v=prof>← Назад</button><h1>Психологи</h1><p class=m>Специалисты, которых проверил Артем. Это не экстренная помощь: в опасности звони 112.</p><div id=pl><p class=m>${db?'Загрузка…':'Скоро здесь появятся проверенные специалисты.'}</p></div>`;fx();
+ if(!db)return;
+ unsub=db.collection('psy').orderBy('ts').onSnapshot(s=>{PL=s.docs.map(d=>({id:d.id,...d.data()}));const e=G('pl');if(e)e.innerHTML=PL.map(p=>`<div class=card><b>${E(p.n)}</b><div class=m>${E(p.s)}${p.p?' · '+E(p.p):''}</div><p>${E(p.a)}</p><div class=row><button class=btn data-a=book data-v=${p.id}>Записаться</button>${(p.c||'').startsWith('https://')?`<a class=chip href="${E(p.c)}" target=_blank rel=noopener>Связаться</a>`:''}</div></div>`).join('')||'<p class=m>Скоро здесь появятся проверенные специалисты.</p>'})}
+function conV(){
+ V.innerHTML=`<button class=chip data-a=go data-v=prof>← Назад</button><h1>Связь с Артемом</h1><p class=m>Артем Москаленко — автор и главный психолог OPORA. Он читает обращения лично. Это не экстренная помощь: в опасности звони 112.</p><textarea id=ct rows=4 placeholder="Напиши, что хочешь передать…"></textarea><p><input id=ck maxlength=80 placeholder="Как с тобой связаться (необязательно)"></p><p><button class=btn data-a=csend>Отправить</button></p>`;fx()}
+function premV(){
+ V.innerHTML=`<button class=chip data-a=go data-v=prof>← Назад</button><h1>OPORA Premium</h1><p class=m>Скоро. Оплата пока не подключена. Базовая кризисная поддержка всегда бесплатна.</p><div class=card><b>Бесплатно</b><p class=m>Лучик, сообщество, поиск собеседника, практики, лента, дневник</p></div><div class=card><b>Premium</b><p class=m>Расширенные возможности ИИ · глубокая персонализация · расширенная история · дополнительные практики · аналитика состояния</p></div><p><button class="btn big" data-a=wait>${me.wait?'Ты в списке ✓':'Сообщить, когда будет'}</button></p>`;fx()}
+function admV(){
+ if(!own||!db)return go('prof');
+ V.innerHTML=`<button class=chip data-a=go data-v=prof>← Назад</button><h1>Панель владельца</h1><h2>Жалобы на посты</h2><div id=ar></div><h2>Жалобы на собеседников</h2><div id=a2></div><h2>Обращения к Артему</h2><div id=ac></div><h2>Заявки к психологам</h2><div id=ab></div><h2>Premium: список ожидания</h2><p class=m id=aw></p><h2>Добавить психолога</h2><input id=pn placeholder="Имя"><input id=ps placeholder="Специализация"><input id=pa placeholder="О специалисте"><input id=pp placeholder="Цена"><input id=pc placeholder="Ссылка для связи (https://…)"><p><button class=btn data-a=padd>Добавить</button></p><div id=pd></div>`;fx();
+ const L2=(c,f,el)=>db.collection(c).orderBy('ts','desc').limit(50).get().then(s=>{G(el).innerHTML=s.docs.map(d=>f(d.data(),d.id)).join('')||'<p class=m>Пусто.</p>'}).catch(()=>{});
+ db.collection('posts').orderBy('ts','desc').limit(100).get().then(s=>{AR=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>reps(p)>0);G('ar').innerHTML=AR.map(p=>`<div class=card><div class=m>${E(p.a)} · жалоб: ${reps(p)}</div><p>${E(p.t)}</p><div class=row><button class=chip data-a=pdel data-v=${p.id}>Удалить</button><button class=chip data-a=pok data-v=${p.id}>Вернуть</button></div></div>`).join('')||'<p class=m>Жалоб нет.</p>'}).catch(()=>{});
+ L2('reports',r=>`<p class=m>Комната ${E(r.id)} · ${ago(r.ts)}</p>`,'a2');
+ L2('contact',c=>(c.l||[]).map(m=>`<div class=card><div class=m>${E(c.n||c.a)} · ${ago(m.ts)}${m.k?' · '+E(m.k):''}</div><p>${E(m.t)}</p></div>`).join(''),'ac');
+ L2('bookings',c=>(c.l||[]).map(b=>`<p class=m>${E(c.n||c.a)} → ${E(b.pn)} · ${ago(b.ts)}</p>`).join(''),'ab');
+ L2('psy',(p,id)=>`<div class=row><span style="flex:1">${E(p.n)}</span><button class=chip data-a=pdl data-v=${id}>✕</button></div>`,'pd');
+ db.collection('waitlist').get().then(s=>{G('aw').textContent='Человек в списке: '+s.size}).catch(()=>{})}
+const act={go,reg,
+ talk:()=>go('talk'),psy:()=>go('psy'),contact:()=>go('contact'),prem:()=>go('prem'),adm:()=>go('adm'),
+ tfind:async()=>{if(!db)return tip('Для чата с людьми нужна общая база данных');
+  const tp=G('tt').value,now=Date.now(),qd=db.doc('queue/'+uid);TK.on=1;
+  try{await qd.set({u:uid,a:me.alias,tp,ts:now,hb:now})}catch(e){return tip('Нет прав')}
+  G('tb').innerHTML='<p class=m>Ищем собеседника…</p><button class=chip data-a=tstop>Отмена</button>';
+  TK.hb=setInterval(()=>qd.update({hb:Date.now()}).catch(()=>{}),30000);
+  TK.us.push(db.collection('queue').onSnapshot(s=>{if(TK.rid||TK.lk)return;const q=s.docs.map(d=>d.data()).filter(x=>x.u!=uid&&x.ts<now&&x.hb>Date.now()-75000&&!(me.blocks||[]).includes(x.u)&&(!tp||!x.tp||x.tp==tp)).sort((a,b)=>a.ts-b.ts)[0];if(q)match(q)}));
+  TK.us.push(db.collection('rooms').where('m','array-contains',uid).onSnapshot(s=>{const r=s.docs.map(d=>({id:d.id,...d.data()})).find(x=>!x.end&&x.ts>=now);if(r&&!TK.rid)enter(r)}))},
+ tstop:()=>{clearTalk();talk()},
+ tsend:()=>{const i=G('ti'),t=i.value.trim();if(!t||Date.now()-(TK.last||0)<1000)return;if(BAD.test(t))return tip('Без оскорблений, пожалуйста');TK.last=Date.now();i.value='';db.collection('rooms/'+TK.rid+'/msgs').add({u:uid,t,ts:Date.now()}).catch(()=>tip('Не отправилось'))},
+ tend:()=>{db.doc('rooms/'+TK.rid).update({end:true}).catch(()=>{});clearTalk();go('comm')},
+ trep:()=>{db.collection('reports').add({id:TK.rid,by:uid,ts:Date.now()}).then(()=>tip('Жалоба отправлена')).catch(()=>{})},
+ tblk:()=>{me.blocks=[...(me.blocks||[]),TK.pu];sm();act.tend();tip('Собеседник заблокирован')},
+ alone:()=>{if(!db)return tip('Появится после подключения базы сообщества');const t=G('pt').value.toLowerCase();if(t.length<5)return tip('Опиши, что чувствуешь');const w=[...new Set(t.match(/[а-яёa-z]{4,}/g)||[])].map(x=>x.slice(0,5));
+  const r=P.map(p=>({p,s:w.filter(x=>p.t.toLowerCase().includes(x)).length})).filter(x=>x.s>0&&reps(x.p)<3).sort((a,b)=>b.s-a.s).slice(0,3);
+  G('ao').innerHTML=r.length?'<h2>Ты не один: люди писали о похожем</h2>'+r.map(x=>`<div class=card><div class=m>${E(x.p.a)} · ${E(x.p.c)}</div><p>${E(x.p.t)}</p></div>`).join(''):'<p class=m>Похожих историй пока нет. Твоя может стать первой и помочь другим.</p>'},
+ book:async id=>{if(!db)return tip('Появится после подключения базы');const p=PL.find(x=>x.id==id)||{},r=db.doc('bookings/'+uid);try{const g=await r.get(),l=g.exists?g.data().l||[]:[];l.push({psy:id,pn:p.n||'',ts:Date.now()});await r.set({a:me.alias,n:me.name||'',l,ts:Date.now()});tip('Заявка отправлена')}catch(e){tip('Не получилось')}},
+ csend:async()=>{if(!db)return tip('Обращения подключаются вместе с базой данных');const t=G('ct').value.trim();if(t.length<3)return tip('Напиши чуть подробнее');const r=db.doc('contact/'+uid);try{const g=await r.get(),l=g.exists?g.data().l||[]:[];l.push({t,k:G('ck').value.trim(),ts:Date.now()});await r.set({a:me.alias,n:me.name||'',l,ts:Date.now()});G('ct').value='';tip('Отправлено Артему')}catch(e){tip('Не получилось')}},
+ wait:()=>{if(me.wait)return;me.wait=1;sm();db&&db.doc('waitlist/'+uid).set({a:me.alias,ts:Date.now()}).catch(()=>{});premV()},
+ padd:()=>{const v=i=>G(i).value.trim().slice(0,300),c=v('pc');if(!v('pn')||!v('ps'))return tip('Нужны имя и специализация');db.collection('psy').add({n:v('pn'),s:v('ps'),a:v('pa'),p:v('pp'),c:c.startsWith('https://')?c:'',ts:Date.now()}).then(admV).catch(()=>tip('Нет прав'))},
+ pdl:id=>db.doc('psy/'+id).delete().then(admV),
+ pdel:id=>db.doc('posts/'+id).delete().then(admV),
+ pok:id=>{const p=AR.find(x=>x.id==id),u={};Object.keys(p).filter(k=>k.startsWith('r_')).forEach(k=>u[k]=false);db.doc('posts/'+id).update(u).then(admV)},
+ dice:()=>{G('ra').value=newAlias()},
+ skip:()=>{me.reg=1;sm();go('home')},
+ tp:(v,b)=>{tsel.has(v)?tsel.delete(v):tsel.add(v);b.classList.toggle('on')},
+ rgo:()=>{if(!G('rk').checked)return tip('Отметь, что понимаешь, чем является OPORA');me.name=G('rn').value.trim().slice(0,24);me.alias=G('ra').value.trim().slice(0,24)||me.alias;me.topics=[...tsel];me.save=G('rs').checked;me.reg=1;ff=null;sm();go('home')},
+ ff:v=>{ff=v;document.querySelectorAll('[data-a=ff]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));drawF()},
+ fo:(v,b)=>b.classList.toggle('open'),
+ fq:i=>{go('chat');send('Хочу обсудить тему «'+FD[+i].t+'»')},
+ fp:i=>{pi=+i;go('prac')},
+ chat:()=>go('chat'),
+ sos:()=>{mode='listen';go('chat');send('Мне сейчас плохо.')},
+ need:n=>{go('chat');send(n)},
+ mode:m=>{mode=m;document.querySelectorAll('[data-a=mode]').forEach(b=>b.classList.toggle('on',b.dataset.v==m))},
+ mood:i=>{moods[day()]=+i;saveLocal();db&&L('moods').doc(day()).set({v:+i}).catch(()=>{});document.querySelectorAll('.mo').forEach((b,j)=>b.classList.toggle('on',j==+i));V.querySelector('.map').lastElementChild.textContent=MO[+i]},
+ send:()=>{const i=G('inp');const t=i.value;i.value='';send(t)},
+ cat:c=>{cf=c;document.querySelectorAll('[data-a=cat]').forEach(b=>b.classList.toggle('on',b.dataset.v==c));db&&drawPosts()},
+ post:async()=>{if(!db)return tip('Публикации появятся после подключения базы');const t=G('pt').value.trim();if(t.length<5)return tip('Напиши чуть подробнее');if(BAD.test(t))return tip('Без оскорблений, пожалуйста — здесь безопасно');
+  try{await db.collection('posts').add({a:me.alias,c:G('pc').value,t,ts:Date.now(),cc:G('pcl').checked});G('pt').value=''}catch(e){tip('Нет прав на публикацию')}},
+ like:id=>{const p=P.find(x=>x.id==id);db.doc('posts/'+id).update({['l_'+uid]:!p['l_'+uid]}).catch(()=>tip('Не получилось'))},
+ rep:id=>{db.doc('posts/'+id).update({['r_'+uid]:true}).then(()=>tip('Жалоба отправлена')).catch(()=>{})},
+ cm:id=>{if(open.has(id)){open.delete(id);cu[id]&&cu[id]();delete cu[id];G('c_'+id).innerHTML='';return}open.add(id);oc(id)},
+ cs:id=>{const i=G('ci_'+id),t=i.value.trim();if(!t)return;if(BAD.test(t))return tip('Без оскорблений, пожалуйста');i.value='';db.collection('posts/'+id+'/comments').add({a:me.alias,t,ts:Date.now()}).catch(()=>tip('Нет прав'))},
+ pr:i=>{pi=+i;prac();fx();scrollTo(0,0)},pb:()=>{pi=null;prac();fx()},
+ pw:()=>{const x=G('px').value.trim();if(!x)return;addD(PR[pi].t,x);G('px').value='';tip('Сохранено в дневнике')},
+ sa:()=>{me.alias=G('al').value.trim().slice(0,24)||me.alias;sm();tip('Готово')},
+ sai:()=>{me.aiUrl=G('aiu').value.trim();sm();tip('Адрес сохранён')},
+ sv:(v,b)=>{me.save=b.checked;sm();if(!me.save&&db)pdoc('chat').delete().catch(()=>{})},
+ fa:()=>{const t=G('fi').value.trim();if(t){me.facts.push(t.slice(0,120));sm();prof()}},
+ fd:i=>{me.facts.splice(+i,1);sm();prof()},
+ da:async()=>{const x=G('dx').value.trim();if(x){await addD('Запись',x);prof()}},
+ dd:id=>{diary=diary.filter(e=>e.id!=id);saveLocal();db&&L('diary').doc(id).delete().catch(()=>{});prof()},
+ dz:id=>{go('chat');send('Вот запись из моего дневника, помоги разобраться: '+diary.find(e=>e.id==id).x)},
+ wipe:(v,b)=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='Нажми ещё раз — это необратимо';return}wipe()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey&&e.target.id=='inp'){e.preventDefault();act.send()}});
+init();
+</script></body></html>
