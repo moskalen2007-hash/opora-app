@@ -68,6 +68,32 @@ textarea:focus,input:focus,select:focus{outline:0;border-color:var(--lv);box-sha
 .fd{cursor:pointer}.fd b{display:block;font-size:18px;margin:4px 0 6px}.ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}.fd.open .ex{grid-template-rows:1fr}.ex>div{overflow:hidden;min-height:0}
 nav{padding:6px 8px;justify-content:space-between}nav button{display:flex;align-items:center;padding:9px 8px;font:17px system-ui,sans-serif}nav button span{font:600 13px system-ui,sans-serif;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .45s var(--e),margin .45s var(--e)}nav button.on span{max-width:90px;margin-left:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Liquid Glass */
+:root{--bg:#eef0fb;--g2:#e6ecf8;--g3:#f2eefa;--s1:rgba(224,208,245,.85);--sk:rgba(195,224,250,.75);--cd:rgba(255,255,255,.42);--ink:#202a45;--mu:#626a88;--lv:#7670cf;--l2:rgba(140,135,215,.18);--ln:rgba(255,255,255,.8);--hl:rgba(255,255,255,.65);--sh:rgba(80,95,140,.12)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111329;--g2:#171a36;--g3:#1b1634;--s1:rgba(110,85,180,.35);--sk:rgba(50,100,160,.3);--cd:rgba(62,64,112,.36);--ink:#f2f2ff;--mu:#b6bada;--lv:#b5abff;--l2:rgba(150,135,240,.28);--ln:rgba(255,255,255,.16);--hl:rgba(255,255,255,.1);--sh:rgba(0,0,0,.3)}}
+body{background:radial-gradient(40vmax 40vmax at 0 0,var(--s1),transparent 65%),radial-gradient(45vmax 45vmax at 100% 70%,var(--sk),transparent 65%),radial-gradient(16vmax 16vmax at 85% 28%,var(--hl),transparent 70%),linear-gradient(165deg,var(--bg),var(--g2) 55%,var(--g3));background-attachment:fixed}
+.card,.chip,.b,nav,textarea,input:not([type=checkbox]),select,#t,.ib{-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);background:linear-gradient(145deg,var(--hl),transparent 55%),var(--cd);border:1px solid var(--ln);box-shadow:inset 0 1px 0 var(--hl),0 10px 30px var(--sh)}
+h2{font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink)}.card h2{margin:0 0 14px}
+.btn{-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);background:linear-gradient(180deg,rgba(255,255,255,.32),transparent 55%),rgba(94,105,155,.85);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px var(--sh);text-shadow:0 1px 2px rgba(40,50,90,.25)}
+.btn.ghost{text-shadow:none}
+a.btn{display:block;text-align:center;text-decoration:none}
+button:active,a.btn:active{transform:scale(.97);filter:brightness(1.08)}
+button>*{pointer-events:none}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.top{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}.top h1{margin:0;font-weight:700}.top .m{font-size:12px;margin:0}
+.ib{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--mu);cursor:pointer}
+.orb{position:relative;width:210px;height:210px;margin:34px auto 26px;background:radial-gradient(circle at 50% 46%,rgba(255,247,235,.95),rgba(255,255,255,.2) 34%,transparent 55%),radial-gradient(circle at 14% 66%,rgba(145,215,255,.6),transparent 42%),radial-gradient(circle at 88% 60%,rgba(255,178,225,.55),transparent 40%),radial-gradient(circle at 72% 12%,rgba(175,240,225,.6),transparent 38%),radial-gradient(circle,rgba(255,255,255,.12) 52%,rgba(190,176,248,.6));box-shadow:inset 0 0 3px 2px rgba(255,255,255,.95),inset 0 0 30px rgba(255,255,255,.75),inset -14px -18px 34px rgba(150,165,235,.35),0 0 60px 18px var(--hl),0 24px 60px rgba(140,130,210,.25);animation:gl 8s ease-in-out infinite}
+.orb::before,.orb::after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+.orb::before{inset:5% 20% 66% 12%;background:linear-gradient(170deg,rgba(255,255,255,.95),transparent 75%);transform:rotate(-18deg)}
+.orb::after{inset:76% 22% 4%;background:linear-gradient(to top,rgba(255,255,255,.85),transparent);filter:blur(4px)}
+@keyframes gl{50%{transform:translateY(-4px) scale(1.035)}}
+.orb.br{width:170px;height:170px;box-shadow:inset 0 0 3px 2px #fff,inset -14px -18px 34px rgba(150,165,235,.45),0 0 50px var(--hl)}
+.mr{display:flex;justify-content:space-between}
+.mo,.mo.on{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--mu);font-family:inherit;font-size:11px}
+.mo i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:27px;background:var(--cd);border:1px solid var(--ln);box-shadow:inset 0 1px 0 var(--hl),0 6px 16px var(--sh);transition:transform .35s var(--e),background .35s}
+.mo.on i{background:var(--l2);border-color:var(--lv);transform:scale(1.08)}
+.ses{display:flex;align-items:center;gap:12px}.ses div{flex:1}.ses .chip{color:var(--ink);font-weight:600}
+.price{text-align:center}.price>b{display:block;font-size:28px}.price .chips{justify-content:center}.price span.chip{cursor:default}
 </style></head><body><main id="v"></main><nav id="n"></nav><div id="t"></div>
 <script>
 /* ===== БАЗА ДЛЯ «НАЙТИ СОБЕСЕДНИКА» =====
@@ -101,7 +127,7 @@ const PR=[
 {i:'🌙',t:'Рефлексия дня',b:'помогает подвести итоги',w:1,s:['Что было хорошего?','Что далось тяжело?','Что я возьму в завтра?']},
 {i:'🚧',t:'Личные границы',b:'учит говорить «нет» без вины',w:1,s:['Где меня задевают или используют?','Чего я хочу в этой ситуации?','Как сказать об этом спокойно?']}];
 const BAD=/сука|бляд|хуй|пизд|ебан|мудак|ублюд|сдохни|дебил|тварь/i,CR=/суицид|покончить с собой|не хочу жить|убить себя|вред себе|убью/i;
-const NV=[['home','🏠','Главная'],['feed','📰','Лента'],['chat','✨','Лучик'],['comm','🫂','Сообщество'],['prac','🌿','Практики'],['prof','👤','Профиль']];
+const NV=[['home','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>','Главная'],['feed','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>','Лента'],['chat','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>','Лучик'],['comm','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12v9H8l-5 4zM18 9h3v11l-4-3h-7v-1"/></svg>','Сообщество'],['prac','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C4 9 11 5 20 4c1 10-6 17-15 15zM4 21l9-10"/></svg>','Практики'],['prof','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg>','Профиль']];
 const LS_KEY='opora_state_v1';
 const DEFAULT_AI_URL='/api/chat';
 
@@ -131,18 +157,21 @@ async function init(){
 const fx=()=>[...V.children].forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.add('fx')});
 function go(t){tab=t;G('n').style.display='';clearTalk();clearInterval(bt);unsub&&unsub();unsub=0;Object.values(cu).forEach(f=>f());cu={};open.clear();
  const n=G('n');if(!n.firstChild)n.innerHTML=NV.map(([k,i,l])=>`<button data-a=go data-v=${k} aria-label="${l}">${i}<span>${l}</span></button>`).join('');[...n.children].forEach(b=>b.classList.toggle('on',b.dataset.v==t));
- ({home,feed:feedV,chat:chatV,comm,prac,prof,talk,psy:psyV,contact:conV,prem:premV,adm:admV})[t]();fx();scrollTo(0,0)}
+ ({home,feed:feedV,chat:chatV,comm,prac,prof,talk,psy:psyV,contact:conV,prem:premV,adm:admV,ses:sesV})[t]();fx();scrollTo(0,0)}
 
 function home(){
  const k=day(),days=[...Array(7)].map((_,i)=>new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10));
- const la=[...msgs].reverse().find(m=>m.r=='a'&&m.t);
- V.innerHTML=`<h1>Привет, ${E(me.name||me.alias)}</h1><p class=m>Ты не один. Я рядом.</p>
- <div class=hero><div class=orb></div><button class="btn big" data-a=chat>Поговорить с Лучиком</button><button class="btn ghost" data-a=sos>Мне сейчас плохо</button></div>
+ const la=[...msgs].reverse().find(m=>m.r=='a'&&m.t),ML=['плохо','тревожно','нормально','хорошо','отлично'];
+ V.innerHTML=`<div class=top><button class=ib data-a=go data-v=prof aria-label="Профиль"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button><div><h1>OPORA</h1><p class=m>Твоя психологическая опора</p></div><button class=ib data-a=go data-v=feed aria-label="Новое в ленте"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0112 0v6l2 1H4zM10 21h4"/></svg></button></div>
+ <div class=hero><div class=orb></div><p class=m>Привет, ${E(me.name||me.alias)}. Я рядом.</p><button class="btn big" data-a=chat>✨ Поговорить с Лучиком</button><button class="btn ghost" data-a=sos>Мне сейчас плохо</button></div>
+ <div class=card><h2>Как ты себя чувствуешь?</h2><div class=mr>${MO.map((e,i)=>`<button class="mo ${moods[k]===i?'on':''}" data-a=mood data-v=${i}><i>${e}</i>${ML[i]}</button>`).join('')}</div>
+ <div class=map>${days.map(d=>`<span>${moods[d]!=null?MO[moods[d]]:'·'}</span>`).join('')}</div></div>
+ <div class="card ses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg><div><b>Личный сеанс</b><p class=m>5 000 ₸ / 60 мин</p></div><button class=chip data-a=go data-v=ses>Записаться</button></div>
  ${la?`<button class=card data-a=chat><span class=m>Продолжить разговор</span><br>«${E(la.t.slice(0,90))}${la.t.length>90?'…':''}»</button>`:''}
- <h2>Как ты себя чувствуешь?</h2><div class=row>${MO.map((e,i)=>`<button class="mo ${moods[k]===i?'on':''}" data-a=mood data-v=${i}>${e}</button>`).join('')}</div>
- <div class=map>${days.map(d=>`<span>${moods[d]!=null?MO[moods[d]]:'·'}</span>`).join('')}</div>
- <h2>Мне нужна помощь</h2><div class="chips sc">${NEED.map(n=>`<button class=chip data-a=need data-v="${E(n)}">${E(n)}</button>`).join('')}</div>
- `}
+ <h2>Мне нужна помощь</h2><div class="chips sc">${NEED.map(n=>`<button class=chip data-a=need data-v="${E(n)}">${E(n)}</button>`).join('')}</div>`}
+
+function sesV(){
+ V.innerHTML=`<button class=chip data-a=go data-v=home>← Назад</button><h1>Личный сеанс</h1><div class="card price"><b>5 000 ₸ / 60 минут</b><p>Я лично разберу с тобой все тревожные мысли и помогу справиться с тем, что тебя тревожит. Можно прийти с <strong>абсолютно любой темой</strong>.</p><div class=chips>${['Учёба','Развод','Тревога','Переживания','Отношения','Одиночество','Сложные решения'].map(t=>`<span class=chip>${t}</span>`).join('')}</div></div><a class="btn big" href="https://www.instagram.com/____opora.co?fqnt=Njc4dzhzd3FuZ3M1&utm_source=qr" target="_blank" rel="noopener noreferrer">Записаться в Instagram</a><p class=m>Это не экстренная помощь: в опасности звони 112.</p>`}
 
 const bub=m=>m.t?`<div class="b ${m.r}">${E(m.t)}</div>`:`<div class="b ${m.r}"><span class="typing"><i></i><i></i><i></i></span></div>`;
 function chatV(){
@@ -215,7 +244,7 @@ function prac(){
 
 async function addD(t,x){const e={t,x,ts:Date.now()};if(db){try{e.id=(await L('diary').add(e)).id}catch(_){}}e.id=e.id||'l'+e.ts;diary.unshift(e);saveLocal()}
 function prof(){
- V.innerHTML=`<h1>Профиль</h1><button class=card data-a=psy>👩‍⚕️ <b>Психологи</b><div class=m>Консультации специалистов</div></button><button class=card data-a=contact>💬 <b>Связь с Артемом</b><div class=m>Главный психолог OPORA</div></button><button class=card data-a=prem>⭐ <b>OPORA Premium</b><div class=m>Скоро</div></button>${own?'<button class=card data-a=adm>🛡 <b>Панель владельца</b><div class=m>Жалобы, обращения, заявки</div></button>':''}<p><button class=chip data-a=reg>Изменить анкету и интересы</button></p><p class=m>Твой анонимный псевдоним</p><div class=row><input id=al value="${E(me.alias)}" maxlength=24><button class=btn data-a=sa>Сохранить</button></div>
+ V.innerHTML=`<h1>Профиль</h1><button class=card data-a=go data-v=ses>📅 <b>Личный сеанс</b><div class=m>5 000 ₸ / 60 мин</div></button><button class=card data-a=psy>👩‍⚕️ <b>Психологи</b><div class=m>Консультации специалистов</div></button><button class=card data-a=contact>💬 <b>Связь с Артемом</b><div class=m>Главный психолог OPORA</div></button><button class=card data-a=prem>⭐ <b>OPORA Premium</b><div class=m>Скоро</div></button>${own?'<button class=card data-a=adm>🛡 <b>Панель владельца</b><div class=m>Жалобы, обращения, заявки</div></button>':''}<p><button class=chip data-a=reg>Изменить анкету и интересы</button></p><p class=m>Твой анонимный псевдоним</p><div class=row><input id=al value="${E(me.alias)}" maxlength=24><button class=btn data-a=sa>Сохранить</button></div>
  <h2>Приватность</h2><label><input type=checkbox data-a=sv ${me.save?'checked':''} style="width:auto"> Сохранять историю разговоров с Лучиком</label>
  <h2>Что Лучик может помнить</h2>${me.facts.map((f,i)=>`<div class=row><span style="flex:1">${E(f)}</span><button class=chip data-a=fd data-v=${i}>✕</button></div>`).join('')}<div class=row style="margin-top:8px"><input id=fi placeholder="Например: готовлюсь к экзаменам"><button class=btn data-a=fa>+</button></div>
  <h2>Личный дневник</h2><textarea id=dx rows=3 placeholder="Запиши мысли…"></textarea><p><button class=btn data-a=da>Сохранить запись</button></p>${diary.map(e=>`<div class=card><div class=m>${E(e.t)} · ${ago(e.ts)}</div><p>${E(e.x)}</p><div class=row><button class=chip data-a=dz data-v=${e.id}>Разобрать с Лучиком</button><button class=chip data-a=dd data-v=${e.id}>Удалить</button></div></div>`).join('')}
